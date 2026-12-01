@@ -45,22 +45,39 @@
             border-bottom: 2px solid #E2E8F0;
             padding-bottom: 8px;
         }
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
-            border-radius: 14px;
+        .anim-player-box {
+            background: #0F172A;
+            border-radius: 16px;
+            padding: 12px;
             margin: 12px 0;
-            background: #000;
+            color: white;
+            text-align: center;
         }
-        .video-container iframe, .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100% !important;
-            height: 100% !important;
-            border: 0;
+        .anim-canvas {
+            background: #1E293B;
+            border-radius: 12px;
+            width: 100%;
+            height: 180px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-ctrl {
+            background: #0284C7;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-ctrl:active {
+            background: #0369A1;
         }
         .concept-box {
             background: #EFF6FF;
@@ -137,7 +154,7 @@
     <!-- MAIN CHAPTER HEADER -->
     <div class="main-header">
         <h1>📖 अध्याय 1: गणित में पैटर्न (Patterns in Mathematics)</h1>
-        <p>NCERT Class 6th Maths (fhgp101.pdf) — Complete Interactive Concepts, Videos &amp; Q&amp;A Quiz</p>
+        <p>NCERT Class 6th Maths (fhgp101.pdf) — Native Interactive Animations, Concept Lessons &amp; Q&amp;A Quizzes</p>
     </div>
 
     <!-- SECTION 1.1 -->
@@ -145,8 +162,14 @@
         <h2>1.1 गणित क्या है? (What is Mathematics?)</h2>
         <p>गणित केवल गणना करना नहीं है, बल्कि हमारे आस-पास प्रकृतिक दुनिया, मौसम चक्र, सूर्य-चंद्रमा की गति, और इमारतों में पैटर्नों (Pattern) की खोज करना है।</p>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 1 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 1: Nature &amp; Solar Patterns</div>
+            <canvas id="c1" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim1()">▶ Play Animation</button>
+                <button class="btn-ctrl" onclick="pauseAnim1()">⏸ Pause</button>
+            </div>
         </div>
 
         <div class="concept-box">
@@ -176,8 +199,14 @@
             </tbody>
         </table>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 2 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 2: 1-5 Digit Numbers Counter</div>
+            <canvas id="c2" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim2()">▶ Start Counting</button>
+                <button class="btn-ctrl" onclick="pauseAnim2()">⏸ Pause</button>
+            </div>
         </div>
 
         <!-- INTERACTIVE DIGIT NUMBERS Q&A QUIZ WIDGET -->
@@ -204,8 +233,14 @@
         <h2>1.3 संख्याओं में पैटर्न (Patterns in Numbers)</h2>
         <p>सम (Even) और विषम (Odd) संख्याओं के क्रमबद्ध अंतर में पैटर्न छुपा होता है, जैसे $2, 4, 6, 8, 10...$ और $3, 6, 9, 12...$।</p>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 3 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 3: Matchstick Shapes</div>
+            <canvas id="c3" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim3()">▶ Animate Matchsticks</button>
+                <button class="btn-ctrl" onclick="pauseAnim3()">⏸ Pause</button>
+            </div>
         </div>
 
         <!-- MATCHSTICK WIDGET -->
@@ -223,8 +258,14 @@
         <h2>1.4 संख्या अनुक्रमों का दृश्यांकन (Visualizing Sequences)</h2>
         <p>संख्याओं को बिंदुओं (Dots) के आयताकार या वर्गाकार ग्रिड में सजाकर देखने से संख्या पैटर्न स्पष्ट दिखाई देते हैं।</p>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 4 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 4: Dot Grid Sequence</div>
+            <canvas id="c4" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim4()">▶ Animate Dot Grid</button>
+                <button class="btn-ctrl" onclick="pauseAnim4()">⏸ Pause</button>
+            </div>
         </div>
 
         <!-- DOT GRID WIDGET -->
@@ -245,8 +286,14 @@
         <p><b>त्रिभुजाकार संख्याएँ (Triangular Numbers):</b> $1, 3, 6, 10, 15, 21...$<br>
         <b>वर्गाकार संख्याएँ (Square Numbers):</b> $1, 4, 9, 16, 25, 36...$</p>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 5 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 5: Triangular &amp; Square Shapes</div>
+            <canvas id="c5" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim5()">▶ Build Shapes</button>
+                <button class="btn-ctrl" onclick="pauseAnim5()">⏸ Pause</button>
+            </div>
         </div>
 
         <div class="widget-box">
@@ -263,19 +310,21 @@
         <h2>1.6 आकारों में पैटर्न (Patterns in Shapes)</h2>
         <p>ज्यामितीय टाइल्स (Tiles) की घूर्णन (Rotation) और सममिति (Symmetry) से घरों के फर्श और कलाकृतियों में आकर्षक पैटर्न बनते हैं।</p>
 
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <!-- NATIVE ANIMATED CONCEPT PLAYER 6 -->
+        <div class="anim-player-box">
+            <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:#38BDF8;">🎬 CONCEPT ANIMATION 6: Geometric Tile Rotation</div>
+            <canvas id="c6" class="anim-canvas" width="320" height="180"></canvas>
+            <div class="player-controls">
+                <button class="btn-ctrl" onclick="startAnim6()">▶ Rotate Tiles</button>
+                <button class="btn-ctrl" onclick="pauseAnim6()">⏸ Pause</button>
+            </div>
         </div>
     </div>
 
     <!-- SECTION 1.7 -->
     <div class="section-card">
-        <h2>1.7 अनुप्रयोग व फाइनल सवाल-जवाब (Real-World Applications &amp; Final Q&amp;A)</h2>
+        <h2>1.7 अनुप्रयोग व फाइनल अभ्यास प्रश्न (Real-World Applications &amp; Final Q&amp;A)</h2>
         <p>पैटर्न की समझ से हम मौसम पूर्वानुमान, खरीदारी की गणना और दैनिक जीवन की पहेलियों को आसानी से हल कर सकते हैं।</p>
-
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-        </div>
 
         <div class="widget-box">
             <h3>🎯 अध्याय 1 फाइनल अभ्यास प्रश्न</h3>
@@ -287,15 +336,214 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT WIDGET LOGIC -->
+    <!-- NATIVE ANIMATED CANVAS LOGIC -->
     <script>
+        // ANIMATION 1: Solar & Nature Orbit Pattern
+        var timer1, angle1 = 0;
+        function drawC1() {
+            var c = document.getElementById("c1");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+            ctx.fillStyle = "#38BDF8";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText("☀️ Solar & Flower Pattern Animation", 50, 25);
+
+            ctx.beginPath();
+            ctx.arc(160, 100, 25, 0, Math.PI * 2);
+            ctx.fillStyle = "#FACC15";
+            ctx.fill();
+
+            for (var i = 0; i < 8; i++) {
+                var a = angle1 + (i * Math.PI / 4);
+                var x = 160 + 55 * Math.cos(a);
+                var y = 100 + 55 * Math.sin(a);
+                ctx.beginPath();
+                ctx.arc(x, y, 10, 0, Math.PI * 2);
+                ctx.fillStyle = "#E11D48";
+                ctx.fill();
+            }
+            angle1 += 0.03;
+        }
+        function startAnim1() { clearInterval(timer1); timer1 = setInterval(drawC1, 40); }
+        function pauseAnim1() { clearInterval(timer1); }
+
+        // ANIMATION 2: Digit Numbers Counter
+        var timer2, digitCount = 1;
+        function drawC2() {
+            var c = document.getElementById("c2");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+
+            var info = [
+                { title: "1-Digit Numbers", min: "1", max: "9", col: "#FACC15" },
+                { title: "2-Digit Numbers", min: "10", max: "99", col: "#38BDF8" },
+                { title: "3-Digit Numbers", min: "100", max: "999", col: "#4ADE80" },
+                { title: "4-Digit Numbers", min: "1000", max: "9999", col: "#F472B6" },
+                { title: "5-Digit Numbers", min: "10000", max: "99999", col: "#FB923C" }
+            ];
+
+            var curr = info[digitCount - 1];
+            ctx.fillStyle = curr.col;
+            ctx.font = "bold 16px sans-serif";
+            ctx.fillText(curr.title, 90, 45);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "14px sans-serif";
+            ctx.fillText("Smallest: " + curr.min, 70, 90);
+            ctx.fillText("Largest: " + curr.max, 180, 90);
+
+            ctx.fillStyle = curr.col;
+            ctx.fillRect(50, 120, digitCount * 44, 16);
+
+            digitCount = (digitCount % 5) + 1;
+        }
+        function startAnim2() { clearInterval(timer2); timer2 = setInterval(drawC2, 1200); }
+        function pauseAnim2() { clearInterval(timer2); }
+
+        // ANIMATION 3: Matchsticks
+        var timer3, mStep = 1;
+        function drawC3() {
+            var c = document.getElementById("c3");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+
+            ctx.fillStyle = "#FACC15";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText("Matchsticks Pattern: Triangles (n = " + mStep + ")", 40, 25);
+
+            for (var i = 0; i < mStep; i++) {
+                var bx = 40 + i * 50;
+                ctx.strokeStyle = "#F59E0B";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(bx, 120);
+                ctx.lineTo(bx + 25, 70);
+                ctx.lineTo(bx + 50, 120);
+                ctx.lineTo(bx, 120);
+                ctx.stroke();
+
+                ctx.fillStyle = "#E11D48";
+                ctx.beginPath();
+                ctx.arc(bx + 25, 70, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = "#38BDF8";
+            ctx.fillText("Total Matchsticks = " + (2 * mStep + 1), 90, 155);
+
+            mStep = (mStep % 5) + 1;
+        }
+        function startAnim3() { clearInterval(timer3); timer3 = setInterval(drawC3, 1000); }
+        function pauseAnim3() { clearInterval(timer3); }
+
+        // ANIMATION 4: Dot Grid Sequence
+        var timer4, dotStep = 1;
+        function drawC4() {
+            var c = document.getElementById("c4");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+
+            ctx.fillStyle = "#4ADE80";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText("Visualizing Dots Sequence: " + dotStep + " x " + dotStep + " Grid", 50, 25);
+
+            for (var r = 0; r < dotStep; r++) {
+                for (var col = 0; col < dotStep; col++) {
+                    ctx.beginPath();
+                    ctx.arc(100 + col * 28, 55 + r * 28, 9, 0, Math.PI * 2);
+                    ctx.fillStyle = "#38BDF8";
+                    ctx.fill();
+                }
+            }
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText("Total Dots = " + (dotStep * dotStep), 110, 160);
+
+            dotStep = (dotStep % 4) + 1;
+        }
+        function startAnim4() { clearInterval(timer4); timer4 = setInterval(drawC4, 1000); }
+        function pauseAnim4() { clearInterval(timer4); }
+
+        // ANIMATION 5: Triangular vs Square Shapes
+        var timer5, shapeN = 1;
+        function drawC5() {
+            var c = document.getElementById("c5");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+
+            ctx.fillStyle = "#F472B6";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText("Triangular Number (n=" + shapeN + "): " + ((shapeN*(shapeN+1))/2), 20, 25);
+            ctx.fillText("Square Number (n=" + shapeN + "): " + (shapeN*shapeN), 170, 25);
+
+            // Draw Triangular dots
+            for (var r = 0; r < shapeN; r++) {
+                for (var k = 0; k <= r; k++) {
+                    ctx.beginPath();
+                    ctx.arc(50 + k * 18 - (r * 9), 60 + r * 18, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = "#FB923C";
+                    ctx.fill();
+                }
+            }
+
+            // Draw Square dots
+            for (var r2 = 0; r2 < shapeN; r2++) {
+                for (var k2 = 0; k2 < shapeN; k2++) {
+                    ctx.beginPath();
+                    ctx.arc(210 + k2 * 18, 60 + r2 * 18, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = "#38BDF8";
+                    ctx.fill();
+                }
+            }
+
+            shapeN = (shapeN % 5) + 1;
+        }
+        function startAnim5() { clearInterval(timer5); timer5 = setInterval(drawC5, 1200); }
+        function pauseAnim5() { clearInterval(timer5); }
+
+        // ANIMATION 6: Tile Rotation
+        var timer6, rotDeg = 0;
+        function drawC6() {
+            var c = document.getElementById("c6");
+            var ctx = c.getContext("2d");
+            ctx.clearRect(0, 0, 320, 180);
+
+            ctx.fillStyle = "#38BDF8";
+            ctx.font = "bold 13px sans-serif";
+            ctx.fillText("Tile Rotation & Tessellation Angle: " + rotDeg + "°", 40, 25);
+
+            ctx.save();
+            ctx.translate(160, 100);
+            ctx.rotate(rotDeg * Math.PI / 180);
+
+            ctx.fillStyle = "#059669";
+            ctx.fillRect(-35, -35, 70, 70);
+            ctx.fillStyle = "#F2563EB";
+            ctx.fillRect(-15, -15, 30, 30);
+
+            ctx.restore();
+
+            rotDeg = (rotDeg + 15) % 360;
+        }
+        function startAnim6() { clearInterval(timer6); timer6 = setInterval(drawC6, 100); }
+        function pauseAnim6() { clearInterval(timer6); }
+
+        // Start all animations on page load
+        startAnim1();
+        startAnim2();
+        startAnim3();
+        startAnim4();
+        startAnim5();
+        startAnim6();
+
+        // QUIZ LOGIC
         function checkQuiz1(el, isCorrect) {
             var fb = document.getElementById("quiz1-feedback");
             if (isCorrect) {
                 fb.innerHTML = "✅ सही उत्तर! 3-अंकों की सबसे बड़ी संख्या 999 है।";
                 fb.style.color = "#059669";
             } else {
-                fb.innerHTML = "❌ गलत उत्तर! फिर से कोशिश करें (सही उत्तर 999 है)।";
+                fb.innerHTML = "❌ गलत उत्तर! (सही उत्तर 999 है)।";
                 fb.style.color = "#DC2626";
             }
         }
@@ -349,7 +597,6 @@
             document.getElementById("seqResult").innerHTML = "🔺 " + n + "-वीं त्रिभुजाकार संख्या = " + tri + "<br>🟦 " + n + "-वीं वर्ग संख्या = " + sq;
         }
 
-        // Initialize on load
         calcMatchsticks();
         drawDotGrid();
         calcSequences();
