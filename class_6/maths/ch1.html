@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Class 6th Maths - Chapter 1</title>
+    <title>Class 6th Maths Ch 1 - गणित में पैटर्न (fhgp101.pdf)</title>
     <style>
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -11,43 +11,46 @@
             padding: 0;
             color: #0F172A;
             line-height: 1.6;
-            background-color: #FFFFFF;
+            background-color: #F8FAFC;
         }
-        .header-card {
-            background: linear-gradient(135deg, #0284C7, #2563EB);
+        .main-header {
+            background: linear-gradient(135deg, #0284C7, #1E40AF);
             color: white;
+            padding: 18px;
+            border-radius: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(30, 64, 175, 0.25);
+        }
+        .main-header h1 {
+            margin: 0 0 6px 0;
+            font-size: 22px;
+        }
+        .main-header p {
+            margin: 0;
+            font-size: 13.5px;
+            opacity: 0.95;
+        }
+        .section-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
             padding: 16px;
             border-radius: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
-        .header-card h2 {
-            margin: 0 0 4px 0;
-            font-size: 20px;
-        }
-        .header-card p {
-            margin: 0;
-            font-size: 13px;
-            opacity: 0.9;
-        }
-        .concept-card {
-            background: #F8FAFC;
-            border: 1px solid #CBD5E1;
-            padding: 14px;
-            border-radius: 14px;
-            margin-bottom: 12px;
-        }
-        .concept-card h3 {
+        .section-card h2 {
             margin-top: 0;
-            color: #059669;
-            font-size: 16px;
+            color: #0369A1;
+            font-size: 18px;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 8px;
         }
         .video-container {
             position: relative;
             padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
             height: 0;
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 14px;
             margin: 12px 0;
             background: #000;
         }
@@ -59,41 +62,297 @@
             height: 100% !important;
             border: 0;
         }
-        .formula-box {
-            background: #FEF3C7;
-            border-left: 4px solid #D97706;
-            padding: 10px 12px;
-            font-weight: bold;
-            color: #78350F;
-            border-radius: 8px;
-            margin-top: 8px;
+        .concept-box {
+            background: #EFF6FF;
+            border-left: 4px solid #2563EB;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
             font-size: 14px;
+            color: #1E3A8A;
+        }
+        .widget-box {
+            background: #FEF3C7;
+            border: 1.5px dashed #D97706;
+            padding: 14px;
+            border-radius: 14px;
+            margin: 12px 0;
+        }
+        .widget-box h3 {
+            margin-top: 0;
+            color: #92400E;
+            font-size: 15px;
+        }
+        .btn-action {
+            background: #0284C7;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-action:active {
+            background: #0369A1;
+        }
+        .quiz-option {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 6px 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+        .quiz-option:hover {
+            background: #F1F5F9;
+        }
+        .quiz-feedback {
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        .digit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .digit-table th, .digit-table td {
+            border: 1px solid #CBD5E1;
+            padding: 8px 10px;
+            text-align: center;
+            font-size: 13.5px;
+        }
+        .digit-table th {
+            background-color: #E2E8F0;
+            color: #0F172A;
         }
     </style>
 </head>
 <body>
 
-    <div class="header-card">
-        <h2>📖 Class 6th Maths - Ch 1</h2>
-        <p>Patterns in Mathematics (गणित में पैटर्न)</p>
+    <!-- MAIN CHAPTER HEADER -->
+    <div class="main-header">
+        <h1>📖 अध्याय 1: गणित में पैटर्न (Patterns in Mathematics)</h1>
+        <p>NCERT Class 6th Maths (fhgp101.pdf) — Complete Interactive Concepts, Videos &amp; Q&amp;A Quiz</p>
     </div>
 
-    <!-- EMBEDDED CONCEPT VIDEO -->
-    <div class="concept-card">
-        <h3>🎥 Concept Animation / Video Lesson:</h3>
+    <!-- SECTION 1.1 -->
+    <div class="section-card">
+        <h2>1.1 गणित क्या है? (What is Mathematics?)</h2>
+        <p>गणित केवल गणना करना नहीं है, बल्कि हमारे आस-पास प्रकृतिक दुनिया, मौसम चक्र, सूर्य-चंद्रमा की गति, और इमारतों में पैटर्नों (Pattern) की खोज करना है।</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <div class="concept-box">
+            📌 <b>अवधारणा:</b> गणितज्ञ गणित को कला (Art) और विज्ञान (Science) दोनों रूप में देखते हैं क्योंकि पैटर्न खोजना आनंददायक और रचनात्मक होता है।
+        </div>
+    </div>
+
+    <!-- SECTION 1.2: DIGIT NUMBERS & SMALLEST/LARGEST NUMBERS -->
+    <div class="section-card">
+        <h2>1.2 संख्याओं से परिचय — 1 से 5 अंकों की छोटी व बड़ी संख्याएँ</h2>
+        <p>आइए 1-अंक, 2-अंक, 3-अंक, 4-अंक और 5-अंकों की सबसे छोटी तथा सबसे बड़ी संख्याओं से रूबरू हों:</p>
+
+        <table class="digit-table">
+            <thead>
+                <tr>
+                    <th>अंक (Digits)</th>
+                    <th>सबसे छोटी संख्या (Smallest)</th>
+                    <th>सबसे बड़ी संख्या (Largest)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1-अंक (1-Digit)</td><td><b>1</b></td><td><b>9</b></td></tr>
+                <tr><td>2-अंक (2-Digit)</td><td><b>10</b></td><td><b>99</b></td></tr>
+                <tr><td>3-अंक (3-Digit)</td><td><b>100</b></td><td><b>999</b></td></tr>
+                <tr><td>4-अंक (4-Digit)</td><td><b>1000</b></td><td><b>9999</b></td></tr>
+                <tr><td>5-अंक (5-Digit)</td><td><b>10000</b></td><td><b>99999</b></td></tr>
+            </tbody>
+        </table>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <!-- INTERACTIVE DIGIT NUMBERS Q&A QUIZ WIDGET -->
+        <div class="widget-box">
+            <h3>📝 अभ्यास प्रश्न 1: अंकों से सवाल-जवाब (Interactive Q&amp;A Quiz)</h3>
+            <p><b>प्रश्न 1:</b> 3-अंकों की सबसे बड़ी संख्या कौन-सी है?</p>
+            <div class="quiz-option" onclick="checkQuiz1(this, false)">A) 100</div>
+            <div class="quiz-option" onclick="checkQuiz1(this, true)">B) 999</div>
+            <div class="quiz-option" onclick="checkQuiz1(this, false)">C) 9999</div>
+            <div id="quiz1-feedback" class="quiz-feedback"></div>
+
+            <hr style="margin:12px 0; border:0; border-top:1px solid #FCD34D;">
+
+            <p><b>प्रश्न 2:</b> 4-अंकों की सबसे छोटी संख्या क्या होगी?</p>
+            <div class="quiz-option" onclick="checkQuiz2(this, true)">A) 1000</div>
+            <div class="quiz-option" onclick="checkQuiz2(this, false)">B) 9999</div>
+            <div class="quiz-option" onclick="checkQuiz2(this, false)">C) 100</div>
+            <div id="quiz2-feedback" class="quiz-feedback"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1.3 -->
+    <div class="section-card">
+        <h2>1.3 संख्याओं में पैटर्न (Patterns in Numbers)</h2>
+        <p>सम (Even) और विषम (Odd) संख्याओं के क्रमबद्ध अंतर में पैटर्न छुपा होता है, जैसे $2, 4, 6, 8, 10...$ और $3, 6, 9, 12...$।</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <!-- MATCHSTICK WIDGET -->
+        <div class="widget-box">
+            <h3>🕹️ माचिस की तीलियों का पैटर्न जनरेटर (Matchstick Tool)</h3>
+            <label>आकृतियों की संख्या (n): </label>
+            <input type="number" id="matchInput" value="3" min="1" max="10" style="width:60px; padding:4px;">
+            <button class="btn-action" onclick="calcMatchsticks()">तीलियों की गणना करें</button>
+            <div id="matchResult" style="margin-top:8px; font-weight:bold; color:#0369A1;"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1.4 -->
+    <div class="section-card">
+        <h2>1.4 संख्या अनुक्रमों का दृश्यांकन (Visualizing Sequences)</h2>
+        <p>संख्याओं को बिंदुओं (Dots) के आयताकार या वर्गाकार ग्रिड में सजाकर देखने से संख्या पैटर्न स्पष्ट दिखाई देते हैं।</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <!-- DOT GRID WIDGET -->
+        <div class="widget-box">
+            <h3>🎨 बिंदु ग्रिड विज़ुअलाइज़र (Dot Grid Visualizer)</h3>
+            <label>पंक्तियाँ (Rows): </label>
+            <input type="number" id="dotRows" value="3" min="1" max="6" style="width:50px; padding:4px;">
+            <label> स्तंभ (Cols): </label>
+            <input type="number" id="dotCols" value="4" min="1" max="6" style="width:50px; padding:4px;">
+            <button class="btn-action" onclick="drawDotGrid()">ग्रिड बनाएँ</button>
+            <div id="dotCanvas" style="margin-top:10px; font-size:18px; line-height:1.2;"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1.5 -->
+    <div class="section-card">
+        <h2>1.5 संख्या अनुक्रमों के बीच संबंध (Triangular &amp; Square Numbers)</h2>
+        <p><b>त्रिभुजाकार संख्याएँ (Triangular Numbers):</b> $1, 3, 6, 10, 15, 21...$<br>
+        <b>वर्गाकार संख्याएँ (Square Numbers):</b> $1, 4, 9, 16, 25, 36...$</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <div class="widget-box">
+            <h3>🔢 त्रिभुजाकार व वर्ग संख्या कैलकुलेटर</h3>
+            <label>पद स्थान (n): </label>
+            <input type="number" id="seqN" value="4" min="1" max="20" style="width:60px; padding:4px;">
+            <button class="btn-action" onclick="calcSequences()">मान निकालें</button>
+            <div id="seqResult" style="margin-top:8px; font-weight:bold; color:#047857;"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1.6 -->
+    <div class="section-card">
+        <h2>1.6 आकारों में पैटर्न (Patterns in Shapes)</h2>
+        <p>ज्यामितीय टाइल्स (Tiles) की घूर्णन (Rotation) और सममिति (Symmetry) से घरों के फर्श और कलाकृतियों में आकर्षक पैटर्न बनते हैं।</p>
+
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
         </div>
     </div>
 
-    <!-- KEY CONCEPTS & FORMULA -->
-    <div class="concept-card">
-        <h3>💡 मुख्य अवधारणाएँ (Key Concepts):</h3>
-        <p>NCERT Class 6th Maths अध्याय 1 का पूरा कॉनसेप्ट एवं विजुअल व्याख्या।</p>
-        <div class="formula-box">
-            📌 नियम / सूत्र: अवधारणा को समझें और अभ्यास प्रश्न हल करें!
+    <!-- SECTION 1.7 -->
+    <div class="section-card">
+        <h2>1.7 अनुप्रयोग व फाइनल सवाल-जवाब (Real-World Applications &amp; Final Q&amp;A)</h2>
+        <p>पैटर्न की समझ से हम मौसम पूर्वानुमान, खरीदारी की गणना और दैनिक जीवन की पहेलियों को आसानी से हल कर सकते हैं।</p>
+
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+
+        <div class="widget-box">
+            <h3>🎯 अध्याय 1 फाइनल अभ्यास प्रश्न</h3>
+            <p><b>प्रश्न:</b> 5-अंकों की सबसे छोटी संख्या क्या होगी?</p>
+            <div class="quiz-option" onclick="checkQuiz3(this, true)">A) 10000</div>
+            <div class="quiz-option" onclick="checkQuiz3(this, false)">B) 99999</div>
+            <div class="quiz-option" onclick="checkQuiz3(this, false)">C) 1000</div>
+            <div id="quiz3-feedback" class="quiz-feedback"></div>
         </div>
     </div>
 
+    <!-- JAVASCRIPT WIDGET LOGIC -->
+    <script>
+        function checkQuiz1(el, isCorrect) {
+            var fb = document.getElementById("quiz1-feedback");
+            if (isCorrect) {
+                fb.innerHTML = "✅ सही उत्तर! 3-अंकों की सबसे बड़ी संख्या 999 है।";
+                fb.style.color = "#059669";
+            } else {
+                fb.innerHTML = "❌ गलत उत्तर! फिर से कोशिश करें (सही उत्तर 999 है)।";
+                fb.style.color = "#DC2626";
+            }
+        }
+
+        function checkQuiz2(el, isCorrect) {
+            var fb = document.getElementById("quiz2-feedback");
+            if (isCorrect) {
+                fb.innerHTML = "✅ सही उत्तर! 4-अंकों की सबसे छोटी संख्या 1000 है।";
+                fb.style.color = "#059669";
+            } else {
+                fb.innerHTML = "❌ गलत उत्तर! (सही उत्तर 1000 है)।";
+                fb.style.color = "#DC2626";
+            }
+        }
+
+        function checkQuiz3(el, isCorrect) {
+            var fb = document.getElementById("quiz3-feedback");
+            if (isCorrect) {
+                fb.innerHTML = "✅ शाबाश! 5-अंकों की सबसे छोटी संख्या 10000 है।";
+                fb.style.color = "#059669";
+            } else {
+                fb.innerHTML = "❌ गलत उत्तर! (सही उत्तर 10000 है)।";
+                fb.style.color = "#DC2626";
+            }
+        }
+
+        function calcMatchsticks() {
+            var n = parseInt(document.getElementById("matchInput").value) || 1;
+            var total = 2 * n + 1;
+            document.getElementById("matchResult").innerHTML = "🔥 " + n + " आकृतियों के लिए कुल तीलियाँ = " + total + " तीलियाँ";
+        }
+
+        function drawDotGrid() {
+            var r = parseInt(document.getElementById("dotRows").value) || 1;
+            var c = parseInt(document.getElementById("dotCols").value) || 1;
+            var html = "";
+            for (var i = 0; i < r; i++) {
+                for (var j = 0; j < c; j++) {
+                    html += "🔵 ";
+                }
+                html += "<br>";
+            }
+            html += "<b>कुल बिंदु = " + (r * c) + "</b>";
+            document.getElementById("dotCanvas").innerHTML = html;
+        }
+
+        function calcSequences() {
+            var n = parseInt(document.getElementById("seqN").value) || 1;
+            var tri = (n * (n + 1)) / 2;
+            var sq = n * n;
+            document.getElementById("seqResult").innerHTML = "🔺 " + n + "-वीं त्रिभुजाकार संख्या = " + tri + "<br>🟦 " + n + "-वीं वर्ग संख्या = " + sq;
+        }
+
+        // Initialize on load
+        calcMatchsticks();
+        drawDotGrid();
+        calcSequences();
+    </script>
 </body>
 </html>
