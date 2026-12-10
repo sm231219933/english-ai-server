@@ -10,7 +10,7 @@
 </head>
 <body oncontextmenu="return false;">
 
-    <!-- TOP BAR -->
+    <!-- APP HEADER -->
     <header class="app-header">
         <div class="header-left">
             <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()">← Back</button>
@@ -22,35 +22,80 @@
         </div>
     </header>
 
-    <!-- MAIN CONTAINER -->
+    <!-- MAIN APP CONTAINER -->
     <main class="app-main">
-        <!-- SCREEN 1: CLASS SELECTOR (1st - 12th) -->
-        <section id="screenClasses" class="screen-view active">
+
+        <!-- SCREEN 0: 3 MAIN CATEGORIES -->
+        <section id="screenCategories" class="screen-view active">
             <div class="section-title">
-                <h2> अपनी कक्षा चुनें (Select Class):</h2>
-                <p>NCERT Class 1st to 12th Interactive Learning</p>
+                <h2>🏫 स्कूल वर्ग श्रेणी (Select Category):</h2>
+                <p>Official NCERT Curriculum Class 1st to 12th</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card primary-card" onclick="selectCategory('primary')">
+                    <div class="category-icon">🌟</div>
+                    <div class="category-info">
+                        <h3>Primary Section (प्राथमिक वर्ग)</h3>
+                        <p>Class 1st to 5th • Fun Learning &amp; EVS</p>
+                    </div>
+                </div>
+
+                <div class="category-card middle-card" onclick="selectCategory('middle')">
+                    <div class="category-icon">🚀</div>
+                    <div class="category-info">
+                        <h3>Middle &amp; Secondary (माध्यमिक वर्ग)</h3>
+                        <p>Class 6th to 10th • Maths, Science &amp; SST</p>
+                    </div>
+                </div>
+
+                <div class="category-card senior-card" onclick="selectCategory('senior')">
+                    <div class="category-icon">👑</div>
+                    <div class="category-info">
+                        <h3>Senior Secondary (उच्चतर वर्ग)</h3>
+                        <p>Class 11th &amp; 12th • Science, Commerce &amp; Arts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 1: CLASS GRID -->
+        <section id="screenClasses" class="screen-view">
+            <div class="section-title">
+                <h2 id="txtClassCategoryHeader">कक्षा चुनें (Select Class):</h2>
+                <p>Select your class to explore subjects</p>
             </div>
             <div id="classGrid" class="grid-2col">
                 <!-- Dynamically Rendered -->
             </div>
         </section>
 
-        <!-- SCREEN 2: SUBJECT SELECTOR -->
+        <!-- SCREEN 2: SUBJECT GRID -->
         <section id="screenSubjects" class="screen-view">
             <div class="section-title">
-                <h2 id="txtSubjectHeader">Class Subjects</h2>
-                <p>Select subject to explore concept chapters</p>
+                <h2 id="txtSubjectHeader">Official NCERT Subjects</h2>
+                <p>Select subject to view chapter concepts</p>
             </div>
             <div id="subjectGrid" class="grid-2col">
                 <!-- Dynamically Rendered -->
             </div>
         </section>
 
-        <!-- SCREEN 3: CHAPTER & PARTS SELECTOR -->
+        <!-- SCREEN 2B: SOCIAL SCIENCE SUB-BOOKS (HISTORY, GEOGRAPHY, CIVICS) -->
+        <section id="screenSstSubBooks" class="screen-view">
+            <div class="section-title">
+                <h2>🌍 Social Science NCERT Books (सामाजिक विज्ञान)</h2>
+                <p>Select book to explore concepts</p>
+            </div>
+            <div id="sstSubBookGrid" class="grid-2col">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- SCREEN 3: CHAPTER LIST -->
         <section id="screenChapters" class="screen-view">
             <div class="section-title">
                 <h2 id="txtChapterHeader">Chapters</h2>
-                <p>Interactive Concept Lessons &amp; Video Demonstrations</p>
+                <p>Interactive Concepts &amp; Embedded Video View</p>
             </div>
             <div id="chapterList" class="chapter-list">
                 <!-- Dynamically Rendered -->
@@ -62,13 +107,13 @@
             <div id="viewerContainer" class="viewer-container">
                 <div class="loading-box">
                     <div class="spinner"></div>
-                    <p>Loading Chapter Concept...</p>
+                    <p>Loading Concept from GitHub...</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- SERVICE WORKER & APP SCRIPT -->
+    <!-- PWA ENGINE SCRIPT -->
     <script src="app.js"></script>
 </body>
 </html>
