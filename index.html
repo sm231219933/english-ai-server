@@ -1,37 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Tracking AI</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="appbar"><div class="siteHeaderInner">
-<button class="brand" data-page="home" aria-label="Tinkl home"><i>♥</i><span>Tinkl <em>English Learning Platform</em></span></button>
-<nav class="siteNav" aria-label="Main navigation">
-<button data-page="home">Home</button><button data-page="practice">Speaking</button><button data-page="vocab">Vocabulary</button><button data-page="buddy">Buddy</button>
-</nav>
-<div class="top"><span id="topLevel">Level: Beginner</span><button id="topLogin" data-page="login">Login</button><button id="topProfile" data-page="profile" hidden>👤</button></div>
-</div></header>
-<nav class="bottomNav"><button data-page="home">🏠<small>Home</small></button><button data-page="vocab">🔤<small>Words</small></button><button data-page="tests">📝<small>Tests</small></button><button data-page="buddy">🤝<small>Buddy</small></button><button data-page="profile">👤<small>Profile</small></button></nav>
-<main id="pages">
-<section class="page active" id="page-home"><div class="androidHomeHeader"><div><b>Tinkl - Learn With Buddy 🚀</b><small id="homeGreeting">Hello! 👋</small></div><div><button class="homeProfile" data-page="profile">PROFILE</button><button class="homeShare" id="btnShareApp">SHARE APP</button></div></div><div class="homeCards"><button class="androidFeature textBuddy" data-buddy-mode="text"><span>💬</span><b>Text Buddy</b></button><button class="androidFeature audioBuddy" data-buddy-mode="audio"><span>📞</span><b>Audio Buddy</b></button><button class="androidFeature videoBuddy" data-buddy-mode="video"><span>🎥</span><b>Video Buddy</b></button><button class="androidFeature vocabBuddy" data-page="vocab"><span>📚</span><b>Daily Vocab</b><small>Learn Words</small></button><button class="androidFeature speakingBuddy" data-page="practice"><span>🎤</span><b>Speaking Practice</b><small>Speak & Improve</small></button><button class="androidFeature correctionBuddy" data-page="correction"><span>✏️</span><b>Sentence Correction</b><small>Fix Your English</small></button></div><button class="goAdFree" data-page="vip">🚀 GO AD-FREE</button><div class="homeSocial"><button id="btnTelegram">Join Telegram</button><button id="btnFeedback">Feedback</button></div></section><section class="page" id="page-history"><div class="header"><h1>History 📅</h1><p>Your recent practice and calls.</p></div><div id="historyList" class="panel"></div></section><section class="page" id="page-lessons"><div class="header"><h1>Daily Lessons 📖</h1><p>Short conversations you can use.</p></div><div id="lessonList"></div></section>
-<section class="page" id="page-vocab"><div class="panel"><div class="panelHead"><div><h1>VOCAB MASTER 📚</h1><p>Tap the eye for details.</p></div><button data-page="home">←</button></div><div class="tabs"><button class="active" data-vlevel="beginner">Beginner</button><button data-vlevel="advanced">Advanced</button></div><input id="vocabSearch" class="input" placeholder="Search words..."><div id="vocabList"></div></div></section>
-<section class="page" id="page-tests"><div class="header"><h1>Tests 📝</h1><p>Choose your level.</p></div><div class="tabs"><button class="active" data-tlevel="beginner">Beginner</button><button data-tlevel="advanced">Advanced</button></div><div id="testList"></div></section>
-<section class="page" id="page-test"><div class="header"><button data-page="tests" class="backBtn">←</button><h1 id="testTitle">Test</h1><p id="testSubtitle"></p></div><div id="testContainer" class="panel"></div><button id="submitTest" class="big">SUBMIT TEST</button></section><section class="page" id="page-buddy"><div class="androidBuddyHeader"><h1>Find Buddy 👥</h1><p id="buddyDescription">Chat with a stranger to practice your English writing skills.</p></div><div class="buddyCard"><div class="live"><span>🟢</span><span id="buddyLiveCount">Active Learners Online</span></div><div class="gender"><button class="active" data-gender="Any">🌐<small>Any</small></button><button data-gender="Male">👤<small>Male</small></button><button data-gender="Female">👤<small>Female</small></button></div><div class="adPlaceholder">Ad loading...</div><button id="rewardCalls" class="rewardBtn">🎁 Get 2 calls by watching rewarded ad</button><button id="startBuddy" class="big">⚡ START MATCHING</button><p class="buddyRules">• Be respectful. Nudity or abuse = Lifetime Ban.<br>• Minimum 1 minute conversation required.</p><div id="buddyStatus" class="status"></div></div></section><section class="page" id="page-chat"><div class="chat"><div class="chatHead"><button data-page="buddy">←</button><div><b id="chatPartnerName">Searching...</b><small>🟢 Connected · English practice</small></div><span>💬</span></div><div id="chatMessages" class="messages"></div><div class="composer"><button id="chatMic" title="Voice input">🎙️</button><input id="chatInput" placeholder="Type..."><button id="chatSend">➤</button></div></div></section>
-<section class="page callPage" id="page-audio"><div class="callScreen audioScreen"><div class="callTop"><button data-page="buddy">←</button><span>Voice Call</span><button id="audioReport">⚑</button></div><div class="callCenter"><div class="callAvatar">🎙️</div><h2 id="audioStatus">Searching...</h2><div id="audioTimer">00:00</div><p>Voice call a random learner to improve your fluency.</p></div><div class="callControls"><button id="audioMute">🎙️<small>Mute</small></button><button id="audioSpeaker">🔊<small>Speaker</small></button><button id="audioHangup" class="hangup">✕<small>End</small></button><button id="audioReport2">⚑<small>Report</small></button></div><audio id="remoteAudio" autoplay></audio></div></section>
-<section class="page callPage" id="page-video"><div class="callScreen videoScreen"><video id="remoteVideo" autoplay playsinline></video><div class="localVideoCard"><video id="localVideo" autoplay muted playsinline></video></div><div class="videoTop"><button data-page="buddy">←</button><b>Video Call</b><span id="videoStatus">Searching...</span></div><div class="callControls videoControls"><button id="videoMute">🎙️</button><button id="videoCamera">📹</button><button id="videoHangup" class="hangup">✕</button><button id="videoReport">⚑</button></div></div></section>
-<section class="page" id="page-practice"><div class="header"><h1>Speaking Practice 🎤</h1><p>Learn real-life English from the Android Speaking Practice lessons.</p></div><div class="card speakingPracticeCard"><div class="label">SPEAKING LESSONS</div><div class="between row"><div><label>Language</label><select id="practiceLanguage" aria-label="Speaking Practice language"></select></div><div><label>Topic</label><select id="scenario"></select></div><div class="practiceStats"><b id="sentenceNo"></b><span id="score" hidden>0/0</span></div></div><div class="topicMeta" id="topicMeta"></div><p id="topicDescription" class="topicDescription"></p><div class="filterRow"><label>Person</label><select id="personFilter"><option>All</option><option>1st Person</option><option>2nd Person</option><option>3rd Person</option></select></div><div class="progress"><div id="bar"></div></div><div class="prompt"><small>TRANSLATE & SPEAK</small><p id="promptHindi" class="hindiPrompt"></p><h2 id="promptText"></h2><div id="expectedWrap" class="expected hidden"><b>💡 Expected English:</b><div id="expectedText"></div></div></div><div class="controls"><button class="secondary" id="listen">🔊 Listen Twice</button><button class="secondary" id="revealHint">💡 Reveal Hint</button><button class="primary" id="speak">🎤 Speak</button></div><div id="status" class="status">Ready.</div><div id="heard" class="heard hidden"></div><div id="feedback" class="feedback hidden"></div><div class="actions"><button class="secondary" id="retry">↻ Try Again</button><button class="primary" id="next">Next →</button></div><div class="lessonTestBox" hidden><b>🏆 Topic Speech Test</b><p>Test yourself without seeing the English answer.</p><button class="primary" id="startTopicTest">Start Topic Test</button></div></div></section>
-<section class="page" id="page-correction"><div class="header"><h1>Sentence Correction ✏️</h1><p>Speak naturally. Do not type.</p></div><div class="card grammar-tool"><small>SENTENCE CORRECTION</small><h2>Speak a sentence. Find your mistake.</h2><p>Whisper, LingoTweaker and Kokoro run in the browser.</p><div class="controls"><button class="primary" id="grammarSpeak">🎤 Speak a sentence</button><button class="secondary" id="grammarListen" disabled>🔊 Hear correction</button></div><div id="grammarStatus" class="status">Ready. Speak naturally.</div><div id="grammarLive" class="heard hidden"><b>Live speech:</b> <span id="grammarLiveText"></span></div><div class="controls"><button class="primary" id="grammarSend" disabled>➤ Check sentence</button><button class="secondary" id="grammarRespeak">🔄 Respeak</button></div><div id="grammarHeard" class="heard hidden"></div><div id="grammarResult" class="feedback hidden"></div></div></section>
-<section class="page" id="page-challenge"><div class="header"><h1>60-Second Challenge ⏱️</h1><p>Speak without stopping.</p></div><div class="card"><div class="topic">Tell me about your daily routine.</div><button class="primary" id="freeSpeak">🎤 Start 60-second challenge</button><div class="timer" id="freeTimer">60</div><div class="transcript" id="freeText"></div><div id="freeFeedback" class="feedback hidden"></div></div></section>
-<section class="page" id="page-profile"><div class="header"><h1>My Profile 👤</h1><p>Your learning profile.</p></div><div class="panel profile"><div id="profileInitial" class="avatarBig">L</div><h2 id="profileName">Learner</h2><p id="profileEmail">Guest mode</p><input id="profileNameInput" class="input" placeholder="Name"><input id="profileAgeInput" class="input" type="number" placeholder="Age"><select id="profileGenderInput" class="input"><option value="">Gender</option><option>Male</option><option>Female</option></select><button id="saveProfile" class="big">Save profile</button><button id="logoutBtn" class="secondary full">Logout</button><div id="profileStatus" class="status"></div></div></section>
-<section class="page" id="page-vip"><div class="header"><h1>👑 Premium</h1><p>Unlock unlimited practice.</p></div><div class="plans"><div class="plan"><b>Starter Monthly</b><strong>₹29</strong><del>₹99</del><p>• Unlimited Matches<br>• No rewarded ads</p><button>SELECT MONTHLY</button></div><div class="plan featured"><b>Pro 3-Months</b><strong>₹159</strong><del>₹297</del><p>• Unlimited Matches<br>• Completely ad-free</p><button>GO PRO</button></div><div class="plan elite"><b>Elite Yearly</b><strong>₹550</strong><del>₹1100</del><p>• Unlimited Matches<br>• Unlimited access</p><button>UNLIMITED ACCESS</button></div></div></section>
-<section class="page" id="page-login"><div class="auth"><div class="authCard"><div class="brandMark">E</div><h1 id="authTitle">Welcome back</h1><p id="authSubtitle">Login to continue.</p><input id="authName" class="input authReg" placeholder="Full name"><input id="authEmail" class="input" type="email" placeholder="Email"><input id="authPassword" class="input" type="password" placeholder="Password"><input id="authAge" class="input authReg" type="number" min="13" max="120" placeholder="Age"><select id="authGender" class="input authReg"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option></select><label id="authTermsWrap" class="authReg termsRow"><input id="authTerms" type="checkbox"> <span>I agree to the Terms of Service</span></label><button id="authAction" class="big">Login</button><button id="authToggle" class="link">Create an account</button><div id="authStatus" class="status"></div></div></div></section>
-<section class="page infoPage" id="page-about"><div class="infoCard"><div class="infoIcon">♥</div><h1>About Tinkl</h1><p class="infoLead">Tinkl is an English Learning Platform built to help learners improve practical English through speaking, vocabulary, tests and real conversations.</p><div class="infoGrid"><div><b>🎤 Speaking Practice</b><p>Speak everyday sentences and practise natural English.</p></div><div><b>✏️ Sentence Correction</b><p>Speak a sentence and get grammar feedback.</p></div><div><b>📚 Vocabulary</b><p>Build useful English vocabulary with examples.</p></div><div><b>🤝 Learn With Buddy</b><p>Practise English through text, voice and video conversations.</p></div></div></div></section>
-<section class="page infoPage" id="page-privacy"><div class="infoCard"><h1>Privacy Policy</h1><p>We aim to use your information only for providing and improving Tinkl learning and communication features.</p><h3>Account information</h3><p>Information such as your name, email and profile details may be used to provide account and learning features.</p><h3>Speech & practice</h3><p>Speech practice may be processed by the learning features shown in the app. Where processing is described as local, it is performed on your device.</p><h3>Third-party services</h3><p>Tinkl may use services such as Firebase for authentication and data storage. Please use the service responsibly and review the applicable provider policies.</p></div></section>
-<section class="page infoPage" id="page-terms"><div class="infoCard"><h1>Terms of Service</h1><p>By using Tinkl, you agree to use the platform responsibly and lawfully.</p><h3>Community rules</h3><p>Do not use Tinkl for harassment, abuse, sexual content, scams, illegal activity or harmful behaviour.</p><h3>Buddy conversations</h3><p>Communication features are intended for English learning. Never share passwords, financial information or other sensitive personal information with strangers.</p><h3>Access</h3><p>Features may change, be limited or be unavailable at times as the platform is improved.</p></div></section>
-<section class="page infoPage" id="page-support"><div class="infoCard"><div class="infoIcon">✉</div><h1>Support & Feedback</h1><p class="infoLead">Found a problem, have an idea, or need help with Tinkl?</p><a class="supportEmail" href="mailto:smnmapps@gmail.com">smnmapps@gmail.com</a><p>Send us the issue, the page where it happened, and a short description. Feedback helps us improve Tinkl.</p><a class="supportButton" href="mailto:smnmapps@gmail.com?subject=Tinkl%20Support%20%26%20Feedback">Email Support</a></div></section></main>
-<footer class="siteFooter">
-<div class="footerInner">
-<div class="footerTop">
-<div class="footerBrand"><div class="footerLogo">♥ <span>Tinkl</span></div><p>English Learning Platform</p><small>Learn English by speaking, practising and connecting with real learners.</small></div>
-<div class="footerNav"><h4>Navigation</h4><button data-page="home">Home</button><button data-page="practice">Speaking Practice</button><button data-page="vocab">Vocabulary</button><button data-page="buddy">Find a Buddy</button></div>
-<div class="footerNav"><h4>Information</h4><button data-page="about">About Us</button><button data-page="privacy">Privacy Policy</button><button data-page="terms">Terms</button><button data-page="support">Support & Feedback</button></div>
-</div>
-<div class="footerLine"></div><div class="footerBottom"><span>© 2026 Tinkl - English Learning Platform</span><span>Made for English learners ♥</span></div>
-</div></footer>
-<script type="module">(async()=>{try{const{default:init,LtEngine}=await import("./vendor/lingotweaker/pkg/lt_wasm.js");await init();const p=await fetch("./vendor/lingotweaker/packs/en.pack").then(r=>r.arrayBuffer());window.ltGrammarEngine=new LtEngine("en-US",new Uint8Array(p),JSON.stringify({today:new Date().toISOString()}));window.ltGrammarReady=Promise.resolve(window.ltGrammarEngine)}catch(e){window.ltGrammarEngine=null;window.ltGrammarReady=Promise.resolve(null)}})();</script>
-<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="multilingual-speaking-data.js?v=20260926-2"></script><script src="app.js?v=20260926-3"></script><script type="module" src="voice-ai.js?v=20260924-3"></script><script src="web-app.js?v=20260926-1"></script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zubaan Interactive School App 🚀</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#0284C7">
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- TOP BAR -->
+    <header class="app-header">
+        <div class="header-left">
+            <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()">← Back</button>
+            <h1 id="headerTitle">Zubaan School App 🚀</h1>
+        </div>
+        <div class="header-right">
+            <button id="btnShareApp" class="btn-share" onclick="shareWebApp()">🔗 Share App</button>
+            <button id="btnPwaInstall" class="btn-install" style="display:none;" onclick="installPWA()">📲 Install</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="app-main">
+        <!-- SCREEN 1: CLASS SELECTOR (1st - 12th) -->
+        <section id="screenClasses" class="screen-view active">
+            <div class="section-title">
+                <h2> अपनी कक्षा चुनें (Select Class):</h2>
+                <p>NCERT Class 1st to 12th Interactive Learning</p>
+            </div>
+            <div id="classGrid" class="grid-2col">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- SCREEN 2: SUBJECT SELECTOR -->
+        <section id="screenSubjects" class="screen-view">
+            <div class="section-title">
+                <h2 id="txtSubjectHeader">Class Subjects</h2>
+                <p>Select subject to explore concept chapters</p>
+            </div>
+            <div id="subjectGrid" class="grid-2col">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- SCREEN 3: CHAPTER & PARTS SELECTOR -->
+        <section id="screenChapters" class="screen-view">
+            <div class="section-title">
+                <h2 id="txtChapterHeader">Chapters</h2>
+                <p>Interactive Concept Lessons &amp; Video Demonstrations</p>
+            </div>
+            <div id="chapterList" class="chapter-list">
+                <!-- Dynamically Rendered -->
+            </div>
+        </section>
+
+        <!-- SCREEN 4: CHAPTER CONTENT & VIDEO READER -->
+        <section id="screenViewer" class="screen-view">
+            <div id="viewerContainer" class="viewer-container">
+                <div class="loading-box">
+                    <div class="spinner"></div>
+                    <p>Loading Chapter Concept...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SERVICE WORKER & APP SCRIPT -->
+    <script src="app.js"></script>
+</body>
+</html>
