@@ -20,6 +20,7 @@
     </div>
   </header>
   <main class="app-main">
+    <section id="screenBoard" class="screen-view active"><div class="section-title"><h2>📚 अपना Board चुनें</h2><p>Select your education board to continue</p></div><div class="board-grid"><button class="board-card cbse-card" onclick="selectBoard('CBSE')"><span>🏫</span><strong>CBSE Board</strong><small>Central Board of Secondary Education</small></button><button class="board-card mp-card" onclick="selectBoard('MP Board')"><span>🏛️</span><strong>MP Board</strong><small>Madhya Pradesh Board of Secondary Education</small></button></div></section>
     <section id="screenCategories" class="screen-view active">
       <div class="section-title">
         <h2>🏫 स्कूल वर्ग श्रेणी (Select Category):</h2>
@@ -31,6 +32,7 @@
         <button type="button" class="category-card senior-card" onclick="selectCategory('senior')"><div class="category-icon">👑</div><div class="category-info"><h3>Senior Secondary (उच्चतर वर्ग)</h3><p>Class 11th &amp; 12th · Stream-wise subjects</p></div></button>
       </div>
     </section>
+    <section id="screenStreams" class="screen-view"><div class="section-title"><h2>Select your stream</h2><p>Class 11th / 12th stream</p></div><div id="streamGrid" class="grid-2col"></div></section>
     <section id="screenClasses" class="screen-view"><div class="section-title"><h2 id="txtClassCategoryHeader">कक्षा चुनें (Select Class):</h2><p>Select your class to explore subjects</p></div><div id="classGrid" class="grid-2col"></div></section>
     <section id="screenSubjects" class="screen-view"><div class="section-title"><h2 id="txtSubjectHeader">Available Subjects</h2><p>Select a subject to view lessons and chapters</p></div><div id="subjectGrid" class="grid-2col"></div></section>
     <section id="screenSstSubBooks" class="screen-view"><div class="section-title"><h2>🌍 Social Science Books</h2><p>Select a book</p></div><div id="sstSubBookGrid" class="grid-2col"></div></section>
