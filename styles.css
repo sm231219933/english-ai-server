@@ -27,3 +27,6 @@ body{margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sa
 @media(hover:none){.category-card{animation:none}.category-card:hover,.card-item:hover{transform:none}}
 @media(max-width:520px){.app-header{padding:11px 10px}.app-header h1{font-size:15px}.header-right{gap:5px}.btn-share,.btn-install{padding:7px 9px;font-size:10px}.app-main{padding:15px 12px 24px}.category-card{padding:17px 14px;gap:10px;border-radius:17px}.category-icon{font-size:31px;flex-basis:40px}.category-info h3{font-size:14px}.category-info p{font-size:11px}.grid-2col{gap:9px}.card-item{padding:13px 8px}.card-item .title{font-size:12px}.chapter-resources{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Install button hidden as requested */
+.btn-install{display:none!important}
