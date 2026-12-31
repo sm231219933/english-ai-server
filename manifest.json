@@ -1,7 +1,7 @@
 {
-  "name": "Zubaan Interactive School App",
-  "short_name": "Zubaan App",
-  "description": "Interactive NCERT Class 1st to 12th Learning, Concepts, Videos & Practice",
+  "name": "Chunki Ke Pathshaala",
+  "short_name": "Chunki Pathshaala",
+  "description": "School learning, lessons and chapter tests for Classes 1 to 12",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F8FAFC",
