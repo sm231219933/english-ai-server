@@ -30,3 +30,11 @@ body{margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sa
 
 /* Install button hidden as requested */
 .btn-install{display:none!important}
+
+/* Board selection */
+.board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.board-card{min-height:180px;padding:24px 16px;border:0;border-radius:20px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;box-shadow:0 8px 20px #0f172a16;transition:transform .2s ease,box-shadow .2s ease}
+.board-card:hover{transform:translateY(-5px);box-shadow:0 13px 25px #0f172a24}.board-card:active{transform:scale(.98)}
+.board-card span{font-size:38px}.board-card strong{font-size:19px}.board-card small{font-size:12px;opacity:.94}
+.cbse-card{background:linear-gradient(135deg,#0284c7,#2563eb)}.mp-card{background:linear-gradient(135deg,#0d9488,#16a34a)}
+@media(max-width:520px){.board-grid{grid-template-columns:1fr}.board-card{min-height:135px}}
