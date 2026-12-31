@@ -1,4 +1,4 @@
-const CACHE_NAME = "zubaan-pwa-v1";
+const CACHE_NAME = "chunki-pathshaala-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -7,54 +7,58 @@ const ASSETS_TO_CACHE = [
   "./app.js"
 ];
 
-// Install Event - Pre-cache App Shell
+// Install the new cache, then activate it immediately.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
   );
   self.skipWaiting();
 });
 
-// Activate Event - Clean old caches
+// Remove previous app caches so old HTML/CSS cannot remain active.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
 
-// Fetch Event - Serve from Cache & Network Fallback (Offline Chapter Reading)
+// Network-first for pages and app assets: visitors get the latest deployment.
+// Cached copies are used only when the network is unavailable.
 self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  const isAppAsset =
+    request.mode === "navigate" ||
+    /\.(html|css|js|json)$/.test(url.pathname);
+
+  if (!isAppAsset) return;
+
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request).then((networkResponse) => {
-        if (
-          networkResponse &&
-          networkResponse.status === 200 &&
-          event.request.url.endsWith(".html")
-        ) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
-        return networkResponse;
-      }).catch(() => {
-        return caches.match("./index.html");
-      });
-    })
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+        return Response.error();
+      })
   );
 });
