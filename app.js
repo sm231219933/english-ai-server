@@ -1,261 +1,49 @@
-// ZUBAAN WEB APP ROUTER, PWA MANAGER & CONTENT PROTECTION LAYER
+// CHUNKI KE PATHSHAALA — SCHOOL CONTENT ROUTER
 const REPO_BASE_URL = "https://raw.githubusercontent.com/sm231219933/english-ai-server/main/";
+let currentCategory=null, currentClass=null, currentSubject=null, currentSubBook=null;
+let curriculum={classes:{}};
+let deferredPrompt=null;
 
-let currentCategory = null;
-let currentClass = null;
-let currentSubject = null;
-let currentSubBook = null;
-let deferredPrompt = null;
+if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker:",err)));
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("btnPwaInstall");if(b)b.style.display="block";});
+function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;const b=document.getElementById("btnPwaInstall");if(b)b.style.display="none";});}
+function shareWebApp(){const data={title:"Chunki Ke Pathshaala",text:"Chunki Ke Pathshaala — School Learning",url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("App link copied!"));else alert(location.href);}
 
-// PWA SERVICE WORKER REGISTRATION
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").then((reg) => {
-            console.log("Service Worker registered successfully!", reg);
-        }).catch((err) => {
-            console.log("Service Worker registration failed:", err);
-        });
-    });
-}
-
-// PWA INSTALL PROMPT HANDLER
-window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const btnInstall = document.getElementById("btnPwaInstall");
-    if (btnInstall) btnInstall.style.display = "block";
-});
-
-function installPWA() {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choice) => {
-            if (choice.outcome === "accepted") {
-                console.log("PWA Installed successfully!");
-            }
-            deferredPrompt = null;
-            document.getElementById("btnPwaInstall").style.display = "none";
-        });
-    }
-}
-
-// ANTI-COPY / ANTI-RIGHT-CLICK / ANTI-KEYBOARD-DOWNLOAD SECURITY
-document.addEventListener("contextmenu", (e) => e.preventDefault());
-document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && (e.key === "c" || e.key === "u" || e.key === "s" || e.key === "a")) {
-        e.preventDefault();
-    }
-    if (e.key === "F12") {
-        e.preventDefault();
-    }
-});
-
-// OFFICIAL NCERT CLASS & SUBJECT DATA ARCHITECTURE
-const classCategories = {
-    primary: {
-        title: "Primary Classes (Class 1st to 5th)",
-        classes: [
-            { level: 1, name: "Class 1st", icon: "🎒" },
-            { level: 2, name: "Class 2nd", icon: "🎒" },
-            { level: 3, name: "Class 3rd", icon: "🎒" },
-            { level: 4, name: "Class 4th", icon: "🎒" },
-            { level: 5, name: "Class 5th", icon: "🎒" }
-        ],
-        subjects: [
-            { id: "maths", name: "Mathematics (गणित)", icon: "🔢", color: "#2563EB" },
-            { id: "evs", name: "Environmental Studies - EVS (पर्यावरण)", icon: "🌿", color: "#059669" },
-            { id: "english", name: "English (अंग्रेज़ी)", icon: "📚", color: "#8B5CF6" },
-            { id: "hindi", name: "Hindi (हिंदी)", icon: "📝", color: "#D97706" }
-        ]
-    },
-    middle: {
-        title: "Middle & Secondary (Class 6th to 10th)",
-        classes: [
-            { level: 6, name: "Class 6th", icon: "🎒" },
-            { level: 7, name: "Class 7th", icon: "🎒" },
-            { level: 8, name: "Class 8th", icon: "🎒" },
-            { level: 9, name: "Class 9th", icon: "🎓" },
-            { level: 10, name: "Class 10th", icon: "🎓" }
-        ],
-        subjects: [
-            { id: "maths", name: "Mathematics (गणित)", icon: "📐", color: "#2563EB" },
-            { id: "science", name: "Science (विज्ञान)", icon: "🔬", color: "#059669" },
-            { id: "sst", name: "Social Science (सामाजिक विज्ञान)", icon: "🌍", color: "#E11D48" },
-            { id: "english", name: "English (अंग्रेज़ी)", icon: "📚", color: "#8B5CF6" },
-            { id: "hindi", name: "Hindi (हिंदी)", icon: "📝", color: "#D97706" },
-            { id: "sanskrit", name: "Sanskrit (संस्कृत)", icon: "📜", color: "#0284C7" },
-            { id: "computer", name: "Computer / IT (कंप्यूटर)", icon: "💻", color: "#4F46E5" }
-        ]
-    },
-    senior: {
-        title: "Senior Secondary (Class 11th & 12th)",
-        classes: [
-            { level: 11, name: "Class 11th", icon: "🚀" },
-            { level: 12, name: "Class 12th", icon: "👑" }
-        ],
-        subjects: [
-            { id: "science", name: "Science Stream (PCM/PCB)", icon: "🧪", color: "#059669" },
-            { id: "commerce", name: "Commerce Stream", icon: "📊", color: "#8B5CF6" },
-            { id: "arts", name: "Arts / Humanities Stream", icon: "🎨", color: "#EC4899" }
-        ]
-    }
+const classCategories={
+ primary:{title:"Primary Classes (Class 1st to 5th)",classes:[1,2,3,4,5]},
+ middle:{title:"Middle & Secondary (Class 6th to 10th)",classes:[6,7,8,9,10]},
+ senior:{title:"Senior Secondary (Class 11th & 12th)",classes:[11,12]}
 };
-
-const sstSubBooks = [
-    { id: "history", name: "History (इतिहास - हमारे अतीत)", icon: "🏛️", color: "#E11D48" },
-    { id: "geography", name: "Geography (भूगोल - हमारा पर्यावरण)", icon: "🗺️", color: "#0284C7" },
-    { id: "civics", name: "Civics / Pol Sci (नागरिक शास्त्र)", icon: "⚖️", color: "#D97706" },
-    { id: "economics", name: "Economics (अर्थशास्त्र)", icon: "📊", color: "#059669" }
+const classIcons={1:"🎒",2:"🎒",3:"🎒",4:"🎒",5:"🎒",6:"📘",7:"📘",8:"📘",9:"🎓",10:"🎓",11:"🚀",12:"👑"};
+const sstSubBooks=[
+ {id:"history",name:"History (इतिहास)",icon:"🏛️",color:"#E11D48"},
+ {id:"geography",name:"Geography (भूगोल)",icon:"🗺️",color:"#0284C7"},
+ {id:"civics",name:"Civics / Political Science (नागरिक शास्त्र)",icon:"⚖️",color:"#D97706"},
+ {id:"economics",name:"Economics (अर्थशास्त्र)",icon:"📊",color:"#059669"}
 ];
-
-function selectCategory(catKey) {
-    currentCategory = catKey;
-    document.getElementById("txtClassCategoryHeader").innerText = classCategories[catKey].title;
-    renderClassGrid(catKey);
-    showScreen("screenClasses");
-    document.getElementById("btnNavBack").style.display = "inline-block";
+async function loadCurriculum(){
+ const grid=document.getElementById("subjectGrid");
+ try{const res=await fetch("./curriculum.json",{cache:"no-store"});if(!res.ok)throw new Error("curriculum.json not found");curriculum=await res.json();}
+ catch(err){console.error(err);if(grid)grid.innerHTML='<div class="empty-state">Curriculum data load नहीं हो पाया। कृपया curriculum.json जाँचें।</div>';}
 }
+document.addEventListener("DOMContentLoaded",loadCurriculum);
 
-function renderClassGrid(catKey) {
-    const grid = document.getElementById("classGrid");
-    grid.innerHTML = "";
-    classCategories[catKey].classes.forEach((cls) => {
-        const card = document.createElement("div");
-        card.className = "card-item";
-        card.innerHTML = `<div class="icon">${cls.icon}</div><div class="title">${cls.name}</div><div class="sub">NCERT Concepts</div>`;
-        card.onclick = () => selectClass(cls.level);
-        grid.appendChild(card);
-    });
+function selectCategory(key){currentCategory=key;document.getElementById("txtClassCategoryHeader").innerText=classCategories[key].title;renderClassGrid(key);showScreen("screenClasses");document.getElementById("btnNavBack").style.display="inline-block";}
+function renderClassGrid(key){const grid=document.getElementById("classGrid");grid.innerHTML="";classCategories[key].classes.forEach(level=>{const card=document.createElement("button");card.type="button";card.className="card-item class-card";card.innerHTML='<div class="icon">'+classIcons[level]+'</div><div class="title">Class '+level+'</div><div class="sub">Explore subjects</div>';card.onclick=()=>selectClass(level);grid.appendChild(card);});}
+function selectClass(level){currentClass=level;document.getElementById("txtSubjectHeader").innerText="Class "+level+" — Available Subjects";renderSubjectGrid();showScreen("screenSubjects");}
+function getSubjects(){return (curriculum.classes[String(currentClass)]||{}).subjects||[];}
+function renderSubjectGrid(){const grid=document.getElementById("subjectGrid");grid.innerHTML="";const subjects=getSubjects();if(!subjects.length){grid.innerHTML='<div class="empty-state"><div class="empty-icon">📚</div><h3>अभी subjects/files उपलब्ध नहीं हैं</h3><p>इस class के लिए repository में अभी कोई subject folder या lesson file दर्ज नहीं है। curriculum.json में subject जोड़ने पर यहाँ दिखाई देगा।</p></div>';return;}
+ subjects.forEach(sub=>{const card=document.createElement("button");card.type="button";card.className="card-item";card.style.borderLeft="4px solid "+(sub.color||"#0284C7");card.innerHTML='<div class="icon">'+(sub.icon||"📘")+'</div><div class="title" style="color:'+(sub.color||"#0284C7")+'">'+sub.name+'</div><div class="sub">'+(sub.chapters||[]).length+' chapters · '+(sub.files||[]).length+' extra files</div>';card.onclick=()=>selectSubject(sub.id);grid.appendChild(card);});}
+function selectSubject(id){currentSubject=getSubjects().find(s=>s.id===id);if(!currentSubject)return;document.getElementById("txtChapterHeader").innerText="Class "+currentClass+" · "+currentSubject.name;renderChapterList();showScreen("screenChapters");}
+function renderChapterList(){const list=document.getElementById("chapterList");list.innerHTML="";
+ const extras=currentSubject.files||[];if(extras.length){const block=document.createElement("section");block.className="resource-group";block.innerHTML='<h3>📂 Subject Resources</h3>';extras.forEach((f,i)=>block.appendChild(resourceButton(f,"File "+(i+1),"📄")));list.appendChild(block);}
+ const chapters=currentSubject.chapters||[];if(!chapters.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="इस subject में अभी chapter files नहीं जोड़ी गई हैं।";list.appendChild(empty);return;}
+ chapters.forEach((ch,index)=>{const card=document.createElement("section");card.className="chapter-card chapter-expanded";const info=document.createElement("div");info.className="chapter-info";info.innerHTML='<h3>'+(ch.title||("Chapter "+(ch.number||index+1)))+'</h3><p>'+(ch.lessonFiles||[]).length+' lesson file(s) · '+(ch.testFiles||[]).length+' test file(s)</p>';card.appendChild(info);
+ const resources=document.createElement("div");resources.className="chapter-resources";(ch.lessonFiles||[]).forEach((f,i)=>resources.appendChild(resourceButton(f,"Lesson "+(i+1),"📖")));(ch.testFiles||[]).forEach((f,i)=>resources.appendChild(resourceButton(f,"Test "+(i+1),"📝")));
+ if(!resources.children.length){const p=document.createElement("p");p.className="empty-note";p.textContent="इस chapter में अभी कोई file नहीं है।";resources.appendChild(p);}card.appendChild(resources);list.appendChild(card);});
 }
-
-function selectClass(level) {
-    currentClass = level;
-    document.getElementById("txtSubjectHeader").innerText = `Class ${level}th Official Subjects`;
-    renderSubjectGrid();
-    showScreen("screenSubjects");
-}
-
-function renderSubjectGrid() {
-    const grid = document.getElementById("subjectGrid");
-    grid.innerHTML = "";
-    classCategories[currentCategory].subjects.forEach((sub) => {
-        const card = document.createElement("div");
-        card.className = "card-item";
-        card.style.borderLeft = `4px solid ${sub.color}`;
-        card.innerHTML = `<div class="icon">${sub.icon}</div><div class="title" style="color:${sub.color}">${sub.name}</div><div class="sub">NCERT Book Concepts</div>`;
-        card.onclick = () => {
-            if (sub.id === "sst" && (currentClass >= 6 && currentClass <= 10)) {
-                renderSstSubBooks();
-                showScreen("screenSstSubBooks");
-            } else {
-                selectSubject(sub.id, sub.name);
-            }
-        };
-        grid.appendChild(card);
-    });
-}
-
-function renderSstSubBooks() {
-    const grid = document.getElementById("sstSubBookGrid");
-    grid.innerHTML = "";
-    sstSubBooks.forEach((book) => {
-        const card = document.createElement("div");
-        card.className = "card-item";
-        card.style.borderLeft = `4px solid ${book.color}`;
-        card.innerHTML = `<div class="icon">${book.icon}</div><div class="title" style="color:${book.color}">${book.name}</div><div class="sub">NCERT Book Chapter List</div>`;
-        card.onclick = () => {
-            currentSubBook = book.id;
-            selectSubject(`sst_${book.id}`, book.name);
-        };
-        grid.appendChild(card);
-    });
-}
-
-function selectSubject(subId, subName) {
-    currentSubject = subId;
-    document.getElementById("txtChapterHeader").innerText = `Class ${currentClass}th ${subName}`;
-    renderChapterList();
-    showScreen("screenChapters");
-}
-
-function renderChapterList() {
-    const list = document.getElementById("chapterList");
-    list.innerHTML = "";
-
-    for (let i = 1; i <= 5; i++) {
-        const card = document.createElement("div");
-        card.className = "chapter-card";
-        card.innerHTML = `
-            <div class="chapter-info">
-                <h3>Chapter ${i} Concept Lessons</h3>
-                <p>NCERT Official Concept &amp; Embedded Video View</p>
-            </div>
-            <div class="chapter-badge">Ch ${i} ▶</div>
-        `;
-        card.onclick = () => openChapterViewer(i);
-        list.appendChild(card);
-    }
-}
-
-function openChapterViewer(chNum) {
-    showScreen("screenViewer");
-    const container = document.getElementById("viewerContainer");
-    container.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Fetching Concept from GitHub...</p></div>`;
-
-    const rawUrl = `${REPO_BASE_URL}class_${currentClass}/${currentSubject}/ch${chNum}.html`;
-
-    fetch(rawUrl)
-        .then((res) => {
-            if (!res.ok) throw new Error("Network error or file not found on GitHub");
-            return res.text();
-        })
-        .then((html) => {
-            container.innerHTML = html;
-        })
-        .catch((err) => {
-            container.innerHTML = `
-                <div style="text-align:center; padding:20px; color:#D97706;">
-                    <h3>📖 GitHub Concept Online Loading</h3>
-                    <p>Fetching latest NCERT concepts from GitHub repository.</p>
-                    <p style="font-size:11px; color:#94A3B8;">URL: ${rawUrl}</p>
-                </div>
-            `;
-        });
-}
-
-function showScreen(screenId) {
-    document.querySelectorAll(".screen-view").forEach((s) => s.classList.remove("active"));
-    document.getElementById(screenId).classList.add("active");
-}
-
-function navigateBack() {
-    const activeScreen = document.querySelector(".screen-view.active").id;
-    if (activeScreen === "screenViewer") {
-        showScreen("screenChapters");
-    } else if (activeScreen === "screenChapters") {
-        if (currentSubject.startsWith("sst_")) {
-            showScreen("screenSstSubBooks");
-        } else {
-            showScreen("screenSubjects");
-        }
-    } else if (activeScreen === "screenSstSubBooks") {
-        showScreen("screenSubjects");
-    } else if (activeScreen === "screenSubjects") {
-        showScreen("screenClasses");
-    } else if (activeScreen === "screenClasses") {
-        showScreen("screenCategories");
-        document.getElementById("btnNavBack").style.display = "none";
-    }
-}
-
-function shareWebApp() {
-    if (navigator.share) {
-        navigator.share({
-            title: "Zubaan Interactive School App 🚀",
-            text: "Learn Official NCERT Class 1st to 12th Concepts, Maths, Science & SST on Zubaan Web App!",
-            url: window.location.href
-        }).catch(() => {});
-    } else {
-        alert("Zubaan Web App Link: " + window.location.href);
-    }
-}
+function resourceButton(path,label,icon){const b=document.createElement("button");b.type="button";b.className="resource-button";b.innerHTML='<span>'+icon+' '+label+'</span><small>Open ↗</small>';b.addEventListener("click",()=>openContentFile(path));return b;}
+async function openContentFile(path){showScreen("screenViewer");const box=document.getElementById("viewerContainer");box.innerHTML='<div class="loading-box"><div class="spinner"></div><p>GitHub से file लोड हो रही है…</p></div>';const url=REPO_BASE_URL+path.split("/").map(encodeURIComponent).join("/");try{const res=await fetch(url);if(!res.ok)throw new Error("HTTP "+res.status);const html=await res.text();box.innerHTML=html;}catch(err){box.innerHTML='<div class="empty-state"><h3>📄 File load नहीं हुई</h3><p>'+path+'</p><p>GitHub पर file path और नाम जाँचें।</p><button class="resource-button" onclick="navigateBack()">← Back to chapters</button></div>';console.error(err);}}
+function renderSstSubBooks(){const grid=document.getElementById("sstSubBookGrid");grid.innerHTML="";sstSubBooks.forEach(book=>{const card=document.createElement("button");card.type="button";card.className="card-item";card.style.borderLeft="4px solid "+book.color;card.innerHTML='<div class="icon">'+book.icon+'</div><div class="title">'+book.name+'</div>';card.onclick=()=>{const sub=getSubjects().find(s=>s.id==="sst_"+book.id);if(sub)selectSubject(sub.id);else{grid.insertAdjacentHTML("beforeend",'<p class="empty-note">इस SST book की files अभी उपलब्ध नहीं हैं।</p>');}};grid.appendChild(card);});}
+function showScreen(id){document.querySelectorAll(".screen-view").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function navigateBack(){const active=document.querySelector(".screen-view.active");if(!active)return;switch(active.id){case"screenViewer":showScreen("screenChapters");break;case"screenChapters":showScreen("screenSubjects");break;case"screenSstSubBooks":showScreen("screenSubjects");break;case"screenSubjects":showScreen("screenClasses");break;case"screenClasses":showScreen("screenCategories");document.getElementById("btnNavBack").style.display="none";break;default:showScreen("screenCategories");document.getElementById("btnNavBack").style.display="none";}}
