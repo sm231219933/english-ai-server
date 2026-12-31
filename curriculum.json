@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "note": "Only repository files verified in the current tree are listed. Add more lessonFiles/testFiles as needed.",
+  "classes": {
+    "6": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_6/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science (विज्ञान)",
+          "icon": "🔬",
+          "color": "#059669",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_6/science/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_7/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science (विज्ञान)",
+          "icon": "🔬",
+          "color": "#059669",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_7/science/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_8/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science (विज्ञान)",
+          "icon": "🔬",
+          "color": "#059669",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_8/science/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "9": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_9/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science (विज्ञान)",
+          "icon": "🔬",
+          "color": "#059669",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_9/science/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_10/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "name": "Science (विज्ञान)",
+          "icon": "🔬",
+          "color": "#059669",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_10/science/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        },
+        {
+          "id": "sst",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_10/sst/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "11": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_11/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    },
+    "12": {
+      "subjects": [
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_12/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
