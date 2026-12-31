@@ -1,119 +1,44 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zubaan Interactive School App 🚀</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="styles.css">
-    <meta name="theme-color" content="#0284C7">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chunki Ke Pathshaala</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0284C7">
 </head>
-<body oncontextmenu="return false;">
-
-    <!-- APP HEADER -->
-    <header class="app-header">
-        <div class="header-left">
-            <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()">← Back</button>
-            <h1 id="headerTitle">Zubaan School App 🚀</h1>
-        </div>
-        <div class="header-right">
-            <button id="btnShareApp" class="btn-share" onclick="shareWebApp()">🔗 Share App</button>
-            <button id="btnPwaInstall" class="btn-install" style="display:none;" onclick="installPWA()">📲 Install</button>
-        </div>
-    </header>
-
-    <!-- MAIN APP CONTAINER -->
-    <main class="app-main">
-
-        <!-- SCREEN 0: 3 MAIN CATEGORIES -->
-        <section id="screenCategories" class="screen-view active">
-            <div class="section-title">
-                <h2>🏫 स्कूल वर्ग श्रेणी (Select Category):</h2>
-                <p>Official NCERT Curriculum Class 1st to 12th</p>
-            </div>
-            <div class="category-grid">
-                <div class="category-card primary-card" onclick="selectCategory('primary')">
-                    <div class="category-icon">🌟</div>
-                    <div class="category-info">
-                        <h3>Primary Section (प्राथमिक वर्ग)</h3>
-                        <p>Class 1st to 5th • Fun Learning &amp; EVS</p>
-                    </div>
-                </div>
-
-                <div class="category-card middle-card" onclick="selectCategory('middle')">
-                    <div class="category-icon">🚀</div>
-                    <div class="category-info">
-                        <h3>Middle &amp; Secondary (माध्यमिक वर्ग)</h3>
-                        <p>Class 6th to 10th • Maths, Science &amp; SST</p>
-                    </div>
-                </div>
-
-                <div class="category-card senior-card" onclick="selectCategory('senior')">
-                    <div class="category-icon">👑</div>
-                    <div class="category-info">
-                        <h3>Senior Secondary (उच्चतर वर्ग)</h3>
-                        <p>Class 11th &amp; 12th • Science, Commerce &amp; Arts</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SCREEN 1: CLASS GRID -->
-        <section id="screenClasses" class="screen-view">
-            <div class="section-title">
-                <h2 id="txtClassCategoryHeader">कक्षा चुनें (Select Class):</h2>
-                <p>Select your class to explore subjects</p>
-            </div>
-            <div id="classGrid" class="grid-2col">
-                <!-- Dynamically Rendered -->
-            </div>
-        </section>
-
-        <!-- SCREEN 2: SUBJECT GRID -->
-        <section id="screenSubjects" class="screen-view">
-            <div class="section-title">
-                <h2 id="txtSubjectHeader">Official NCERT Subjects</h2>
-                <p>Select subject to view chapter concepts</p>
-            </div>
-            <div id="subjectGrid" class="grid-2col">
-                <!-- Dynamically Rendered -->
-            </div>
-        </section>
-
-        <!-- SCREEN 2B: SOCIAL SCIENCE SUB-BOOKS (HISTORY, GEOGRAPHY, CIVICS) -->
-        <section id="screenSstSubBooks" class="screen-view">
-            <div class="section-title">
-                <h2>🌍 Social Science NCERT Books (सामाजिक विज्ञान)</h2>
-                <p>Select book to explore concepts</p>
-            </div>
-            <div id="sstSubBookGrid" class="grid-2col">
-                <!-- Dynamically Rendered -->
-            </div>
-        </section>
-
-        <!-- SCREEN 3: CHAPTER LIST -->
-        <section id="screenChapters" class="screen-view">
-            <div class="section-title">
-                <h2 id="txtChapterHeader">Chapters</h2>
-                <p>Interactive Concepts &amp; Embedded Video View</p>
-            </div>
-            <div id="chapterList" class="chapter-list">
-                <!-- Dynamically Rendered -->
-            </div>
-        </section>
-
-        <!-- SCREEN 4: CHAPTER CONTENT & VIDEO READER -->
-        <section id="screenViewer" class="screen-view">
-            <div id="viewerContainer" class="viewer-container">
-                <div class="loading-box">
-                    <div class="spinner"></div>
-                    <p>Loading Concept from GitHub...</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- PWA ENGINE SCRIPT -->
-    <script src="app.js"></script>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()">← Back</button>
+      <h1 id="headerTitle">Chunki Ke Pathshaala 🎓</h1>
+    </div>
+    <div class="header-right">
+      <button id="btnShareApp" class="btn-share" onclick="shareWebApp()">🔗 Share App</button>
+      <button id="btnPwaInstall" class="btn-install" style="display:none;" onclick="installPWA()">📲 Install</button>
+    </div>
+  </header>
+  <main class="app-main">
+    <section id="screenCategories" class="screen-view active">
+      <div class="section-title">
+        <h2>🏫 स्कूल वर्ग श्रेणी (Select Category):</h2>
+        <p>School Learning · Class 1st to 12th</p>
+      </div>
+      <div class="category-grid">
+        <button type="button" class="category-card primary-card" onclick="selectCategory('primary')"><div class="category-icon">🌟</div><div class="category-info"><h3>Primary Section (प्राथमिक वर्ग)</h3><p>Class 1st to 5th · Fun Learning &amp; EVS</p></div></button>
+        <button type="button" class="category-card middle-card" onclick="selectCategory('middle')"><div class="category-icon">🚀</div><div class="category-info"><h3>Middle &amp; Secondary (माध्यमिक वर्ग)</h3><p>Class 6th to 10th · Maths, Science &amp; SST</p></div></button>
+        <button type="button" class="category-card senior-card" onclick="selectCategory('senior')"><div class="category-icon">👑</div><div class="category-info"><h3>Senior Secondary (उच्चतर वर्ग)</h3><p>Class 11th &amp; 12th · Stream-wise subjects</p></div></button>
+      </div>
+    </section>
+    <section id="screenClasses" class="screen-view"><div class="section-title"><h2 id="txtClassCategoryHeader">कक्षा चुनें (Select Class):</h2><p>Select your class to explore subjects</p></div><div id="classGrid" class="grid-2col"></div></section>
+    <section id="screenSubjects" class="screen-view"><div class="section-title"><h2 id="txtSubjectHeader">Available Subjects</h2><p>Select a subject to view lessons and chapters</p></div><div id="subjectGrid" class="grid-2col"></div></section>
+    <section id="screenSstSubBooks" class="screen-view"><div class="section-title"><h2>🌍 Social Science Books</h2><p>Select a book</p></div><div id="sstSubBookGrid" class="grid-2col"></div></section>
+    <section id="screenChapters" class="screen-view"><div class="section-title"><h2 id="txtChapterHeader">Chapters</h2><p>Lessons and chapter tests</p></div><div id="chapterList" class="chapter-list"></div></section>
+    <section id="screenViewer" class="screen-view"><div id="viewerContainer" class="viewer-container"><div class="loading-box"><div class="spinner"></div><p>Loading lesson…</p></div></div></section>
+  </main>
+  <footer class="app-footer"><div class="footer-brand">Chunki Ke Pathshaala 🎓</div><p>Learn · Practise · Grow</p><small>© <span id="footerYear"></span> Chunki Ke Pathshaala. All rights reserved.</small></footer>
+  <script>document.getElementById("footerYear").textContent=new Date().getFullYear();</script>
+  <script src="app.js"></script>
 </body>
 </html>
