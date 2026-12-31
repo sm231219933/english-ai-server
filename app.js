@@ -2,11 +2,8 @@
 const REPO_BASE_URL = "https://raw.githubusercontent.com/sm231219933/english-ai-server/main/";
 let currentCategory=null, currentClass=null, currentSubject=null, currentSubBook=null, currentBoard=null, currentStream=null;
 let curriculum={classes:{}};
-let deferredPrompt=null;
 
 if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker:",err)));
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("btnPwaInstall");if(b)b.style.display="block";});
-function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;const b=document.getElementById("btnPwaInstall");if(b)b.style.display="none";});}
 function shareWebApp(){const data={title:"Chunki Ke Pathshaala",text:"Chunki Ke Pathshaala — School Learning",url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("App link copied!"));else alert(location.href);}
 
 const classCategories={
@@ -14,7 +11,7 @@ const classCategories={
  middle:{title:"Middle & Secondary (Class 6th to 10th)",classes:[6,7,8,9,10]},
  senior:{title:"Senior Secondary (Class 11th & 12th)",classes:[11,12]}
 };
-const classIcons={1:"🎒",2:"🎒",3:"🎒",4:"🎒",5:"🎒",6:"📘",7:"📘",8:"📘",9:"🎓",10:"🎓",11:"🚀",12:"👑"};
+const classIcons={1:"🎒",2:"🧸",3:"🚀",4:"🌈",5:"⭐",6:"📘",7:"🧠",8:"🔬",9:"🎓",10:"🏆",11:"🚀",12:"👑"};
 const sstSubBooks=[
  {id:"history",name:"History (इतिहास)",icon:"🏛️",color:"#E11D48"},
  {id:"geography",name:"Geography (भूगोल)",icon:"🗺️",color:"#0284C7"},
