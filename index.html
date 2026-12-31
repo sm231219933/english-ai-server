@@ -10,14 +10,23 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="header-left">
-      <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()">← Back</button>
-      <h1 id="headerTitle">Chunki Ke Pathshaala 🎓</h1>
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="btnNavBack" class="btn-back" style="display:none;" onclick="navigateBack()" aria-label="Go back">← <span>Back</span></button>
+        <div class="brand-mark" aria-hidden="true">🎓</div>
+        <div class="brand-copy">
+          <span class="brand-kicker">YOUR SMART LEARNING SPACE</span>
+          <h1 id="headerTitle">Chunki Ke Pathshaala</h1>
+          <span class="brand-subtitle">Learn with joy. Grow with confidence.</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="header-live"><span class="live-dot"></span> LEARN EVERY DAY</span>
+        <button id="btnShareApp" class="btn-share" onclick="shareWebApp()"><span aria-hidden="true">↗</span> Share App</button>
+        <button id="btnPwaInstall" class="btn-install" style="display:none;" onclick="installPWA()">📲 Install</button>
+      </div>
     </div>
-    <div class="header-right">
-      <button id="btnShareApp" class="btn-share" onclick="shareWebApp()">🔗 Share App</button>
-      <button id="btnPwaInstall" class="btn-install" style="display:none;" onclick="installPWA()">📲 Install</button>
-    </div>
+    <div class="header-accent" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
   <main class="app-main">
     <section id="screenBoard" class="screen-view active"><div class="section-title"><h2>📚 अपना Board चुनें</h2><p>Select your education board to continue</p></div><div class="board-grid"><button class="board-card cbse-card" onclick="selectBoard('CBSE')"><span>🏫</span><strong>CBSE Board</strong><small>Central Board of Secondary Education</small></button><button class="board-card mp-card" onclick="selectBoard('MP Board')"><span>🏛️</span><strong>MP Board</strong><small>Madhya Pradesh Board of Secondary Education</small></button></div></section>
@@ -39,7 +48,18 @@
     <section id="screenChapters" class="screen-view"><div class="section-title"><h2 id="txtChapterHeader">Chapters</h2><p>Lessons and chapter tests</p></div><div id="chapterList" class="chapter-list"></div></section>
     <section id="screenViewer" class="screen-view"><div id="viewerContainer" class="viewer-container"><div class="loading-box"><div class="spinner"></div><p>Loading lesson…</p></div></div></section>
   </main>
-  <footer class="app-footer"><div class="footer-brand">Chunki Ke Pathshaala 🎓</div><p>Learn · Practise · Grow</p><small>© <span id="footerYear"></span> Chunki Ke Pathshaala. All rights reserved.</small></footer>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand-line"><span class="footer-logo" aria-hidden="true">🎓</span><div><div class="footer-brand">Chunki Ke Pathshaala</div><p class="footer-tagline">A little learning today, a brighter tomorrow.</p></div></div>
+        <span class="footer-pill">✦ LEARN · PRACTISE · GROW</span>
+      </div>
+      <div class="footer-bottom">
+        <small>© <span id="footerYear"></span> Chunki Ke Pathshaala. All rights reserved.</small>
+        <small class="footer-note">Made for curious minds <span aria-hidden="true">♥</span></small>
+      </div>
+    </div>
+  </footer>
   <script>document.getElementById("footerYear").textContent=new Date().getFullYear();</script>
   <script src="app.js"></script>
 </body>
