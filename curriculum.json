@@ -1,9 +1,218 @@
 {
-  "version": 1,
-  "note": "Only repository files verified in the current tree are listed. Add more lessonFiles/testFiles as needed.",
+  "version": 2,
+  "note": "CBSE-aligned subject catalogue for classes 1-12. Lesson/test files are listed only where verified in this repository; other subjects appear with no chapters until their content is added.",
   "classes": {
+    "1": {
+      "subjects": [
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": []
+        }
+      ]
+    },
+    "2": {
+      "subjects": [
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": []
+        }
+      ]
+    },
+    "3": {
+      "subjects": [
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "twau",
+          "name": "The World Around Us (हमारे आसपास की दुनिया)",
+          "icon": "🌱",
+          "color": "#16A34A",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        }
+      ]
+    },
+    "4": {
+      "subjects": [
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "twau",
+          "name": "The World Around Us (हमारे आसपास की दुनिया)",
+          "icon": "🌱",
+          "color": "#16A34A",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        }
+      ]
+    },
+    "5": {
+      "subjects": [
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "twau",
+          "name": "The World Around Us (हमारे आसपास की दुनिया)",
+          "icon": "🌱",
+          "color": "#16A34A",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        }
+      ]
+    },
     "6": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit (संस्कृत)",
+          "icon": "🕉️",
+          "color": "#B45309",
+          "chapters": []
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -35,11 +244,67 @@
               "testFiles": []
             }
           ]
+        },
+        {
+          "id": "social_science",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        },
+        {
+          "id": "vocational",
+          "name": "Vocational Education / Kaushal Vikas",
+          "icon": "🛠️",
+          "color": "#7C3AED",
+          "chapters": []
+        },
+        {
+          "id": "computer",
+          "name": "Computer Applications",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": []
         }
       ]
     },
     "7": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit (संस्कृत)",
+          "icon": "🕉️",
+          "color": "#B45309",
+          "chapters": []
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -71,11 +336,67 @@
               "testFiles": []
             }
           ]
+        },
+        {
+          "id": "social_science",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        },
+        {
+          "id": "vocational",
+          "name": "Vocational Education / Kaushal Vikas",
+          "icon": "🛠️",
+          "color": "#7C3AED",
+          "chapters": []
+        },
+        {
+          "id": "computer",
+          "name": "Computer Applications",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": []
         }
       ]
     },
     "8": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit (संस्कृत)",
+          "icon": "🕉️",
+          "color": "#B45309",
+          "chapters": []
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -107,11 +428,67 @@
               "testFiles": []
             }
           ]
+        },
+        {
+          "id": "social_science",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        },
+        {
+          "id": "vocational",
+          "name": "Vocational Education / Kaushal Vikas",
+          "icon": "🛠️",
+          "color": "#7C3AED",
+          "chapters": []
+        },
+        {
+          "id": "computer",
+          "name": "Computer Applications",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": []
         }
       ]
     },
     "9": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit (संस्कृत)",
+          "icon": "🕉️",
+          "color": "#B45309",
+          "chapters": []
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -143,11 +520,81 @@
               "testFiles": []
             }
           ]
+        },
+        {
+          "id": "social_science",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        },
+        {
+          "id": "vocational",
+          "name": "Vocational Education / Kaushal Vikas",
+          "icon": "🛠️",
+          "color": "#7C3AED",
+          "chapters": []
+        },
+        {
+          "id": "computer",
+          "name": "Computer Applications",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": []
+        },
+        {
+          "id": "home_science",
+          "name": "Home Science",
+          "icon": "🏡",
+          "color": "#16A34A",
+          "chapters": []
+        },
+        {
+          "id": "fine_arts",
+          "name": "Fine Arts",
+          "icon": "🖌️",
+          "color": "#DB2777",
+          "chapters": []
         }
       ]
     },
     "10": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": []
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": []
+        },
+        {
+          "id": "sanskrit",
+          "name": "Sanskrit (संस्कृत)",
+          "icon": "🕉️",
+          "color": "#B45309",
+          "chapters": []
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -181,6 +628,55 @@
           ]
         },
         {
+          "id": "social_science",
+          "name": "Social Science (सामाजिक विज्ञान)",
+          "icon": "🌍",
+          "color": "#E11D48",
+          "chapters": []
+        },
+        {
+          "id": "art",
+          "name": "Art Education (कला शिक्षा)",
+          "icon": "🎨",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
+          "id": "physical",
+          "name": "Physical Education & Well-being",
+          "icon": "⚽",
+          "color": "#0D9488",
+          "chapters": []
+        },
+        {
+          "id": "vocational",
+          "name": "Vocational Education / Kaushal Vikas",
+          "icon": "🛠️",
+          "color": "#7C3AED",
+          "chapters": []
+        },
+        {
+          "id": "computer",
+          "name": "Computer Applications",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": []
+        },
+        {
+          "id": "home_science",
+          "name": "Home Science",
+          "icon": "🏡",
+          "color": "#16A34A",
+          "chapters": []
+        },
+        {
+          "id": "fine_arts",
+          "name": "Fine Arts",
+          "icon": "🖌️",
+          "color": "#DB2777",
+          "chapters": []
+        },
+        {
           "id": "sst",
           "name": "Social Science (सामाजिक विज्ञान)",
           "icon": "🌍",
@@ -201,6 +697,62 @@
     "11": {
       "subjects": [
         {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "physical_sr",
+          "name": "Physical Education",
+          "icon": "🏅",
+          "color": "#0D9488",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "physics",
+          "name": "Physics (भौतिक विज्ञान)",
+          "icon": "⚛️",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "chemistry",
+          "name": "Chemistry (रसायन विज्ञान)",
+          "icon": "🧪",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
           "id": "maths",
           "name": "Mathematics (गणित)",
           "icon": "📐",
@@ -214,12 +766,290 @@
               ],
               "testFiles": []
             }
+          ],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "biology",
+          "name": "Biology (जीव विज्ञान)",
+          "icon": "🧬",
+          "color": "#16A34A",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "computer_science",
+          "name": "Computer Science",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "informatics",
+          "name": "Informatics Practices",
+          "icon": "🖥️",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "applied_maths",
+          "name": "Applied Mathematics",
+          "icon": "📈",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "accountancy",
+          "name": "Accountancy (लेखाशास्त्र)",
+          "icon": "🧾",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "business",
+          "name": "Business Studies (व्यवसाय अध्ययन)",
+          "icon": "💼",
+          "color": "#7C3AED",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "economics",
+          "name": "Economics (अर्थशास्त्र)",
+          "icon": "📊",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "applied_maths",
+          "name": "Applied Mathematics",
+          "icon": "📈",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_11/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "entrepreneurship",
+          "name": "Entrepreneurship",
+          "icon": "🚀",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "informatics",
+          "name": "Informatics Practices",
+          "icon": "🖥️",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "computer_science",
+          "name": "Computer Science",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "history",
+          "name": "History (इतिहास)",
+          "icon": "🏛️",
+          "color": "#B45309",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "political_science",
+          "name": "Political Science (राजनीति विज्ञान)",
+          "icon": "⚖️",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "geography",
+          "name": "Geography (भूगोल)",
+          "icon": "🗺️",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "economics",
+          "name": "Economics (अर्थशास्त्र)",
+          "icon": "📊",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "psychology",
+          "name": "Psychology (मनोविज्ञान)",
+          "icon": "🧠",
+          "color": "#DB2777",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "sociology",
+          "name": "Sociology (समाजशास्त्र)",
+          "icon": "👥",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "fine_arts",
+          "name": "Fine Arts",
+          "icon": "🖌️",
+          "color": "#DB2777",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "legal",
+          "name": "Legal Studies",
+          "icon": "⚖️",
+          "color": "#7C3AED",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "home_science",
+          "name": "Home Science",
+          "icon": "🏡",
+          "color": "#16A34A",
+          "chapters": [],
+          "streams": [
+            "arts"
           ]
         }
       ]
     },
     "12": {
       "subjects": [
+        {
+          "id": "english",
+          "name": "English",
+          "icon": "📘",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "hindi",
+          "name": "Hindi (हिंदी)",
+          "icon": "📖",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "physical_sr",
+          "name": "Physical Education",
+          "icon": "🏅",
+          "color": "#0D9488",
+          "chapters": [],
+          "streams": [
+            "science",
+            "commerce",
+            "arts"
+          ]
+        },
+        {
+          "id": "physics",
+          "name": "Physics (भौतिक विज्ञान)",
+          "icon": "⚛️",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "chemistry",
+          "name": "Chemistry (रसायन विज्ञान)",
+          "icon": "🧪",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
         {
           "id": "maths",
           "name": "Mathematics (गणित)",
@@ -234,6 +1064,228 @@
               ],
               "testFiles": []
             }
+          ],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "biology",
+          "name": "Biology (जीव विज्ञान)",
+          "icon": "🧬",
+          "color": "#16A34A",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "computer_science",
+          "name": "Computer Science",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "informatics",
+          "name": "Informatics Practices",
+          "icon": "🖥️",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "applied_maths",
+          "name": "Applied Mathematics",
+          "icon": "📈",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "science"
+          ]
+        },
+        {
+          "id": "accountancy",
+          "name": "Accountancy (लेखाशास्त्र)",
+          "icon": "🧾",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "business",
+          "name": "Business Studies (व्यवसाय अध्ययन)",
+          "icon": "💼",
+          "color": "#7C3AED",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "economics",
+          "name": "Economics (अर्थशास्त्र)",
+          "icon": "📊",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "applied_maths",
+          "name": "Applied Mathematics",
+          "icon": "📈",
+          "color": "#2563EB",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "maths",
+          "name": "Mathematics (गणित)",
+          "icon": "📐",
+          "color": "#2563EB",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Chapter 1",
+              "lessonFiles": [
+                "class_12/maths/ch1.html"
+              ],
+              "testFiles": []
+            }
+          ],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "entrepreneurship",
+          "name": "Entrepreneurship",
+          "icon": "🚀",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "informatics",
+          "name": "Informatics Practices",
+          "icon": "🖥️",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "computer_science",
+          "name": "Computer Science",
+          "icon": "💻",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "commerce"
+          ]
+        },
+        {
+          "id": "history",
+          "name": "History (इतिहास)",
+          "icon": "🏛️",
+          "color": "#B45309",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "political_science",
+          "name": "Political Science (राजनीति विज्ञान)",
+          "icon": "⚖️",
+          "color": "#D97706",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "geography",
+          "name": "Geography (भूगोल)",
+          "icon": "🗺️",
+          "color": "#0284C7",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "economics",
+          "name": "Economics (अर्थशास्त्र)",
+          "icon": "📊",
+          "color": "#059669",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "psychology",
+          "name": "Psychology (मनोविज्ञान)",
+          "icon": "🧠",
+          "color": "#DB2777",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "sociology",
+          "name": "Sociology (समाजशास्त्र)",
+          "icon": "👥",
+          "color": "#0F766E",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "fine_arts",
+          "name": "Fine Arts",
+          "icon": "🖌️",
+          "color": "#DB2777",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "legal",
+          "name": "Legal Studies",
+          "icon": "⚖️",
+          "color": "#7C3AED",
+          "chapters": [],
+          "streams": [
+            "arts"
+          ]
+        },
+        {
+          "id": "home_science",
+          "name": "Home Science",
+          "icon": "🏡",
+          "color": "#16A34A",
+          "chapters": [],
+          "streams": [
+            "arts"
           ]
         }
       ]
