@@ -380,7 +380,120 @@
           "name": "Social Science (सामाजिक विज्ञान)",
           "icon": "🌍",
           "color": "#E11D48",
-          "chapters": []
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Locating Places on the Earth",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_1sst_F1_locating_places_on_the_earth.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 2,
+              "title": "Oceans and Continents",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_2sst_Foceans_and_continents.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 3,
+              "title": "Landforms and Life",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_3sst_F_landforms_and_life.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 4,
+              "title": "Timeline and Sources of History",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_4sst_4_timeline_and_sources_of_history.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 5,
+              "title": "Chapter 5",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_5SST_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 6,
+              "title": "Chapter 6",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_6sst_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 7,
+              "title": "Chapter 7",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_7sst_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 8,
+              "title": "Chapter 8",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_8sst_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 9,
+              "title": "Chapter 9",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_9SST_Ch9_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 10,
+              "title": "Chapter 10",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_10sst_SST_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 11,
+              "title": "Chapter 11",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_11sst_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 12,
+              "title": "Chapter 12",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_12SST_Ch12_F.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 13,
+              "title": "The Value of Work",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_13sst_the_value_of_work.html"
+              ],
+              "testFiles": []
+            },
+            {
+              "number": 14,
+              "title": "Chapter 14",
+              "lessonFiles": [
+                "https://6th-sst-html.vercel.app/6th_14SST_Ch14_F.html"
+              ],
+              "testFiles": []
+            }
+          ]
         },
         {
           "id": "art",
