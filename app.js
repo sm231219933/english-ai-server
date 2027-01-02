@@ -1,10 +1,10 @@
-// CHUNKI KE PATHSHAALA — SCHOOL CONTENT ROUTER
+// CHINKU KE PATHSHAALA — SCHOOL CONTENT ROUTER
 const REPO_BASE_URL = "https://raw.githubusercontent.com/sm231219933/english-ai-server/main/";
 let currentCategory=null, currentClass=null, currentSubject=null, currentSubBook=null, currentBoard=null, currentStream=null;
 let curriculum={classes:{}};
 
 if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker:",err)));
-function shareWebApp(){const data={title:"Chunki Ke Pathshaala",text:"Chunki Ke Pathshaala — School Learning",url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("App link copied!"));else alert(location.href);}
+function shareWebApp(){const data={title:"Chinku Ke Pathshaala",text:"Chinku Ke Pathshaala — School Learning",url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("App link copied!"));else alert(location.href);}
 
 const classCategories={
  primary:{title:"Primary Classes (Class 1st to 5th)",classes:[1,2,3,4,5]},
